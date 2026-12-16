@@ -51,8 +51,7 @@ function footer() {
         <div class="footer-column"><h2>Atendimento</h2><p>${site.address ? e(site.address) : 'Atendimento remoto'}</p>${site.address ? '' : `<p class="pending future-address">${e(site.futureAddress)}<br>Espaço reservado para o novo endereço.</p>`}</div>
         <div class="footer-column footer-navigation"><h2>Navegue</h2><a href="quem-somos.html">Quem somos</a><a href="atuacao.html">Atuação</a><a href="blog.html">Blog</a><a href="contato.html">Contato</a></div>
       </div>
-      <div class="footer-bottom"><p>© ${new Date().getUTCFullYear()} Albuquerque Macedo. Todos os direitos reservados.</p><div><span>Orgulhosamente desenvolvido por <span class="gim-signature">Gim Digital</span></span></div></div>
-      ${site.preview ? '<p class="presentation-note">Versão de apresentação · identidade e conteúdos em validação.</p>' : ''}
+      <div class="footer-bottom"><p>© ${new Date().getUTCFullYear()} Albuquerque Macedo. Todos os direitos reservados.</p><p class="agency-credit">Orgulhosamente desenvolvido por <a class="gim-signature" href="https://www.gimdigital.com.br/">Gim Digital</a></p></div>
     </div>
   </footer>`;
 }
@@ -150,7 +149,7 @@ function contact() {
   return `${pageIntro({ category: 'CONTATO', title: 'Fale com o escritório', description: 'O primeiro passo é conhecer o seu contexto. Entre em contato com o escritório.' })}
   <section class="section contact-section"><div class="container contact-layout"><div class="contact-information">${eyebrow('FALE COM O ESCRITÓRIO')}<h2>Contato direto</h2><div class="contact-detail"><h3>E-mail</h3>${site.email ? `<a href="mailto:${e(site.email)}">${e(site.email)}</a>` : '<p>E-mail institucional em atualização</p>'}</div><div class="contact-detail"><h3>${site.phone ? 'Telefone' : 'WhatsApp'}</h3>${site.phone && site.phoneHref ? `<a href="tel:${e(site.phoneHref)}">${e(site.phone)}</a>` : site.whatsapp ? `<a href="https://wa.me/${e(site.whatsapp.number)}" target="_blank" rel="noopener noreferrer">${e(site.whatsapp.display)}</a>` : '<p>Telefone em atualização</p>'}</div><div class="contact-detail"><h3>Atendimento</h3><p>${e(site.address || 'Atendimento remoto')}</p>${!site.address ? `<p class="small-text">${e(site.futureAddress)}</p>` : ''}</div></div>
     <div class="contact-form-wrap"><h2>Envie uma mensagem</h2><p>Preencha os campos abaixo e apresente brevemente a sua demanda.</p>
-    ${!site.formEndpoint && !site.email ? '<p class="form-note">Nesta versão de apresentação, você pode pré-visualizar a mensagem. O envio será ativado com os dados oficiais do escritório.</p>' : ''}
+    ${!site.formEndpoint && !site.email ? '<p class="form-note">O formulário permite apenas pré-visualizar a mensagem. Para enviá-la, fale conosco pelo WhatsApp.</p>' : ''}
     <noscript><p>Ative o JavaScript para utilizar o formulário. Você também pode utilizar os canais institucionais apresentados nesta página.</p></noscript>
     <form class="contact-form" data-contact-form data-endpoint="${e(site.formEndpoint || '')}" data-email="${e(site.email || '')}"><fieldset disabled data-form-fields><legend class="sr-only">Dados de contato e mensagem</legend>
       <label for="contact-name">Nome completo <span aria-hidden="true">*</span></label><input id="contact-name" name="name" autocomplete="name" required minlength="2" maxlength="150" placeholder="Seu nome completo">
