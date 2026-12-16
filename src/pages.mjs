@@ -25,15 +25,29 @@ function header(active) {
   </header>`;
 }
 
+function footerIcon(name, alt = '') {
+  return `<img src="assets/${name}.svg" alt="${alt}" width="18" height="18">`;
+}
+
 function footer() {
-  const email = site.email ? `<a href="mailto:${e(site.email)}">${e(site.email)}</a>` : '<span class="pending">E-mail institucional em atualização</span>';
-  const phone = site.phone && site.phoneHref ? `<a href="tel:${e(site.phoneHref)}">${e(site.phone)}</a>` : site.whatsapp ? `<a href="https://wa.me/${e(site.whatsapp.number)}" target="_blank" rel="noopener noreferrer">WhatsApp ${e(site.whatsapp.display)}</a>` : '<span class="pending">Telefone em atualização</span>';
-  const social = site.socials.length ? site.socials.map(profile => `<a href="${e(profile.url)}" rel="noopener noreferrer" target="_blank">${e(profile.label)} </a>`).join('') : '<span class="pending">Perfis oficiais em atualização</span>';
+  const email = site.email
+    ? `<a href="mailto:${e(site.email)}">${footerIcon('envelope')}${e(site.email)}</a>`
+    : `<span class="pending">${footerIcon('envelope')}E-mail institucional em atualização</span>`;
+  const phone = site.phone && site.phoneHref
+    ? `<a href="tel:${e(site.phoneHref)}">${footerIcon('telephone')}${e(site.phone)}</a>`
+    : site.whatsapp
+      ? `<a href="https://wa.me/${e(site.whatsapp.number)}" target="_blank" rel="noopener noreferrer">${footerIcon('whatsapp')}WhatsApp ${e(site.whatsapp.display)}</a>`
+      : `<span class="pending">${footerIcon('telephone')}Telefone em atualização</span>`;
+  const social = site.socials.length ? site.socials.map(profile => {
+    const name = profile.label.toLowerCase();
+    const icon = ['instagram', 'linkedin'].includes(name) ? footerIcon(name) : '';
+    return `<a href="${e(profile.url)}" rel="noopener noreferrer" target="_blank">${icon}${e(profile.label)}</a>`;
+  }).join('') : `<div class="social-preview">${footerIcon('instagram', 'Instagram')}${footerIcon('linkedin', 'LinkedIn')}</div><span class="pending">Perfis oficiais em atualização</span>`;
   return `<footer class="site-footer">
     <div class="container">
       <div class="footer-grid">
         <div class="footer-brand"><a class="brand" href="index.html" aria-label="Albuquerque Macedo, início">${brand()}</a><p>Estratégia jurídica.<br>Visão institucional.</p></div>
-        <div class="footer-column"><h2>Contato</h2>${phone}${email}<div class="footer-social"><h2>Redes sociais</h2>${social}</div></div>
+        <div class="footer-column footer-contact"><h2>Contato</h2>${phone}${email}<div class="footer-social"><h2>Redes sociais</h2>${social}</div></div>
         <div class="footer-column"><h2>Atendimento</h2><p>${site.address ? e(site.address) : 'Atendimento remoto'}</p>${site.address ? '' : `<p class="pending future-address">${e(site.futureAddress)}<br>Espaço reservado para o novo endereço.</p>`}</div>
         <div class="footer-column footer-navigation"><h2>Navegue</h2><a href="quem-somos.html">Quem somos</a><a href="atuacao.html">Atuação</a><a href="blog.html">Blog</a><a href="contato.html">Contato</a></div>
       </div>

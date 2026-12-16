@@ -87,4 +87,4 @@ Inter e DM Sans são distribuídas sob a SIL Open Font License. Os respectivos a
 
 A fotografia do Congresso Nacional é de [Fbaraglia](https://commons.wikimedia.org/wiki/File:Congresso_Nacional_Bras%C3%ADlia.jpg), disponibilizada em domínio público. A imagem de Lisboa é de [acediscovery](https://commons.wikimedia.org/wiki/File:LisbonSkyline.jpg), sob [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Ambas foram redimensionadas e comprimidas, com enquadramento e tratamento de cor aplicados por CSS. Seus créditos também constam na página do site.
 
-O ícone do WhatsApp é da biblioteca Bootstrap Icons, distribuída sob licença MIT. A licença está em `public/assets/BootstrapIcons-LICENSE.txt`.
+Os ícones de contato e redes sociais são da biblioteca Bootstrap Icons, distribuída sob licença MIT. A licença está em `public/assets/BootstrapIcons-LICENSE.txt`.
