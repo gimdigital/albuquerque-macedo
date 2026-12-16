@@ -51,7 +51,7 @@ function footer() {
         <div class="footer-column"><h2>Atendimento</h2><p>${site.address ? e(site.address) : 'Atendimento remoto'}</p>${site.address ? '' : `<p class="pending future-address">${e(site.futureAddress)}<br>Espaço reservado para o novo endereço.</p>`}</div>
         <div class="footer-column footer-navigation"><h2>Navegue</h2><a href="quem-somos.html">Quem somos</a><a href="atuacao.html">Atuação</a><a href="blog.html">Blog</a><a href="contato.html">Contato</a></div>
       </div>
-      <div class="footer-bottom"><p>© ${new Date().getUTCFullYear()} Albuquerque Macedo. Todos os direitos reservados.</p><div><a href="creditos.html">Créditos das imagens</a><span>Orgulhosamente desenvolvido por <span class="gim-signature">Gim Digital</span></span></div></div>
+      <div class="footer-bottom"><p>© ${new Date().getUTCFullYear()} Albuquerque Macedo. Todos os direitos reservados.</p><div><span>Orgulhosamente desenvolvido por <span class="gim-signature">Gim Digital</span></span></div></div>
       ${site.preview ? '<p class="presentation-note">Versão de apresentação · identidade e conteúdos em validação.</p>' : ''}
     </div>
   </footer>`;
@@ -93,11 +93,11 @@ function home() {
     <div class="hero-shade"></div>
     <div class="container hero-content">
       <div class="hero-copy">${eyebrow('ADVOCACIA BOUTIQUE')}<h1 id="hero-title">Atuação jurídica estratégica em questões complexas.</h1><p class="hero-description">Experiência em advocacia e relações governamentais para demandas que exigem uma leitura qualificada do contexto institucional.</p>${link('atuacao.html', 'Conheça nossa atuação', 'button button-light')}</div>
-      <div class="hero-bottom"><a href="#escritorio" class="discover-link">Conheça o escritório</a><span class="hero-location">PALÁCIO ITAMARATY · BRASÍLIA</span></div>
+      <div class="hero-bottom"><a href="#escritorio" class="discover-link">Conheça o escritório</a></div>
     </div>
   </section>
   <section class="section about-section" id="escritorio"><div class="container about-grid">
-    <figure class="architecture-figure"><img src="assets/images/itamaraty-small.jpg" alt="Arcos e fachada do Palácio Itamaraty, em Brasília" width="960" height="624" loading="lazy"><figcaption>Brasília · contexto institucional</figcaption></figure>
+    <figure class="architecture-figure"><img src="assets/images/itamaraty-small.jpg" alt="Arcos e fachada do Palácio Itamaraty, em Brasília" width="960" height="624" loading="lazy"></figure>
     <div class="about-copy"><h2>Quem somos</h2><p>O Albuquerque Macedo é um escritório de advocacia boutique, com atendimento especializado e participação direta de Rebeca Albuquerque na condução dos trabalhos.</p><p>A experiência em advocacia, relações governamentais e Ciência Política orienta a atuação em questões jurídicas e legislativas complexas.</p>${link('quem-somos.html', 'Conheça a equipe')}</div>
   </div></section>
   <section class="credentials" aria-label="Trajetória e experiência"><div class="container credentials-grid">
@@ -164,10 +164,6 @@ function contact() {
     <dialog class="message-dialog" data-message-dialog aria-labelledby="message-dialog-title"><div class="dialog-heading"><h2 id="message-dialog-title">Sua mensagem para o escritório</h2><button type="button" data-dialog-close class="dialog-close" aria-label="Fechar prévia">×</button></div><p>Prévia de apresentação. A mensagem ainda não foi enviada.</p><pre data-message-preview></pre><button type="button" class="button button-dark" data-copy-message>Copiar mensagem </button><p role="status" data-copy-status></p></dialog>`;
 }
 
-function credits() {
-  return `${pageIntro({ category: 'CRÉDITOS', title: 'Imagem e <em>contexto.</em>', description: 'Créditos dos materiais utilizados nesta apresentação.' })}<section class="section"><div class="container prose credits-copy"><h2>Palácio Itamaraty, Brasília</h2><p>Fotografia de Eurico Zimbres, de 19 de janeiro de 2006, disponibilizada no Wikimedia Commons.</p><p><a href="https://commons.wikimedia.org/wiki/File:Itamaraty_Palace.jpg" target="_blank" rel="noopener noreferrer">Ver fotografia original</a> · <a href="https://creativecommons.org/licenses/by-sa/2.5/" target="_blank" rel="noopener noreferrer">Licença CC BY-SA 2.5</a></p><h2>Congresso Nacional, Brasília</h2><p>Fotografia de Fbaraglia, disponibilizada em domínio público.</p><p><a href="https://commons.wikimedia.org/wiki/File:Congresso_Nacional_Bras%C3%ADlia.jpg" target="_blank" rel="noopener noreferrer">Ver fotografia original e declaração de domínio público</a></p><h2>Lisboa, Portugal</h2><p>Fotografia de acediscovery, de 15 de maio de 2018, disponibilizada no Wikimedia Commons.</p><p><a href="https://commons.wikimedia.org/wiki/File:LisbonSkyline.jpg" target="_blank" rel="noopener noreferrer">Ver fotografia original</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">Licença CC BY 4.0</a></p><p>As imagens foram redimensionadas e comprimidas. Os enquadramentos e tratamentos de cor são aplicados por CSS na apresentação do site. As adaptações da fotografia do Itamaraty seguem a licença CC BY-SA 2.5.</p><h2>Tipografia</h2><p>DM Sans e Inter, distribuídas sob a SIL Open Font License. As licenças acompanham os arquivos locais das fontes.</p><p>A arquitetura retratada é uma referência ao contexto institucional e internacional da atuação do escritório.</p></div></section>`;
-}
-
 export const pages = [
   { file: 'index.html', title: 'Advocacia estratégica', active: 'home', body: home },
   { file: 'quem-somos.html', title: 'Quem somos', active: 'about', body: about },
@@ -176,7 +172,6 @@ export const pages = [
   { file: 'blog.html', title: 'Blog', active: 'blog', body: blog },
   ...articles.map(article => ({ file: articleHref(article), title: article.title, description: article.excerpt, active: 'blog', body: () => articlePage(article) })),
   { file: 'contato.html', title: 'Contato', active: 'contact', body: contact },
-  { file: 'creditos.html', title: 'Créditos', active: '', body: credits },
   { file: '404.html', title: 'Página não encontrada', active: '', body: () => `<section class="section not-found"><div class="container">${eyebrow('PÁGINA NÃO ENCONTRADA')}<h1>Vamos encontrar<br>outro <em>caminho.</em></h1><p>O endereço que você acessou pode ter sido alterado.</p>${link('index.html', 'Voltar ao início', 'button button-dark')}</div></section>` },
 ];
 
@@ -186,6 +181,7 @@ export function renderPage(page, assetVersion = '') {
   return `<!doctype html>
 <html lang="pt-BR">
 <head>
+  <link rel="license" type="text/plain" href="assets/images/LICENSE.txt" title="Fotografias">
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
   ${page.file === '404.html' ? `<base href="${site.url ? e(site.url.replace(/\/$/, '') + '/') : '/'}">` : ''}
   <title>${e(title)}</title><meta name="description" content="${e(page.description || site.description)}">
